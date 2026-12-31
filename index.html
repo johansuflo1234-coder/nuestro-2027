@@ -726,5 +726,211 @@
     <footer>Hecho con mucho amor para mi princhecha Belén 💗</footer>
   </main>
 
-  <script>
-    // Corazones fl
+   <script>
+    // Corazones flotantes
+    const heartsContainer = document.getElementById('hearts-container');
+    function spawnHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 16) + 'px';
+      heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 12000);
+    }
+    setInterval(spawnHeart, 650);
+
+    // Sobre interactivo
+    const overlay = document.getElementById('envelope-overlay');
+    const btnYes = document.getElementById('btn-yes');
+    const btnNo = document.getElementById('btn-no');
+    const noMessage = document.getElementById('no-message');
+    const noPhrases = [
+      '¿Seguraaa? Piénsalo bien mi bebé 🥺',
+      'Ese botón no funciona hoy jksjks 🤭',
+      'Andaaa dale que sí, princhecha 💗',
+      'No te puedes escapar de mí 👉👈'
+    ];
+    let noCount = 0;
+
+    btnYes.addEventListener('click', () => {
+      overlay.classList.add('hidden');
+      for (let i = 0; i < 16; i++) setTimeout(spawnHeart, i * 60);
+    });
+
+    btnNo.addEventListener('click', () => {
+      noMessage.textContent = noPhrases[noCount % noPhrases.length];
+      noCount++;
+      const scale = Math.max(0.65, 1 - noCount * 0.08);
+      btnNo.style.transform = `scale(${scale})`;
+      btnNo.style.opacity = Math.max(0.45, 1 - noCount * 0.12);
+    });
+
+    // Cuenta regresiva 2027 (Hora de Ecuador UTC-5)
+    const targetDate = new Date('2027-01-01T00:00:00-05:00').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        document.getElementById('countdown-note').textContent = '¡Feliz 2027 juntos, mi bebé! 💗🎉';
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Razones por las que te amo
+    const defaultReasons = [
+      {
+        title: 'Por tu sonrisa',
+        text: 'Puque chiempre me alegra mi día y puque me guta verte pelichichh'
+      },
+      {
+        title: 'Como me haches chentir',
+        text: 'Gachas pud tu amottt que me dash chiempre me haches muy pelichhh mi bebé'
+      },
+      {
+        title: 'Nuestrosh momentosh',
+        text: 'Agardescho pud toyo los momentos kunto a ti cada momento che volvía en algou espechial grachiass a ute mi chielo 💗🥺'
+      },
+      {
+        title: 'Por etarr chiempre pada mi',
+        text: 'Te doy las gachas pud alegrar mis diash más oscurosh pud etra ahí para ecutarmeee tamoo 🥺💗🤭'
+      }
+    ];
+
+    const reasonsGrid = document.getElementById('reasons-grid');
+    function loadReasons() {
+      const saved = localStorage.getItem('scrapbook_reasons_v2');
+      return saved ? JSON.parse(saved) : defaultReasons;
+    }
+
+    function saveReasons() {
+      const cards = reasonsGrid.querySelectorAll('.reason-card');
+      const data = Array.from(cards).map(c => ({
+        title: c.querySelector('h3').textContent,
+        text: c.querySelector('p').textContent
+      }));
+      localStorage.setItem('scrapbook_reasons_v2', JSON.stringify(data));
+    }
+
+    function renderReasons(list) {
+      reasonsGrid.innerHTML = '';
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'reason-card';
+        const h3 = document.createElement('h3');
+        h3.contentEditable = 'true';
+        h3.spellcheck = false;
+        h3.textContent = item.title;
+        h3.addEventListener('input', saveReasons);
+
+        const p = document.createElement('p');
+        p.contentEditable = 'true';
+        p.spellcheck = false;
+        p.textContent = item.text;
+        p.addEventListener('input', saveReasons);
+
+        card.appendChild(h3);
+        card.appendChild(p);
+        reasonsGrid.appendChild(card);
+      });
+    }
+
+    renderReasons(loadReasons());
+    document.getElementById('reset-reasons').addEventListener('click', () => {
+      localStorage.removeItem('scrapbook_reasons_v2');
+      renderReasons(defaultReasons);
+    });
+
+    // Carta abierta
+    const defaultLetter = `Mi bebé quelo dechirte que gachas pud toyo los momentos que pashamos kuntoshh por cada sonrisa por cada cuquillassss por cada beshito por cada abarchoo 
+La verdad etoy muy agradechido de estar contigo mi bebé sin duda eresh la muker de mis tueñosss mi bebé jsus 
+Quelo que chigamsoh kuntoshh pud el año que viene y pud mutoshh años machh mi bebé esho ksjsjs 
+Tamoooooooooooo yy pelichhh 2027 mi bebé 
+Vivaaaaaaa un añooo machhh kuntooo a uteeee maukkkkkk muakkk muakkk muakkk muakkk muakkk muakkk muakkk muakkk 👉👈💗🥺🤭🤭🤭🤭🤭🤭🤭🤭🤭`;
+
+    const letterEl = document.getElementById('letter-content');
+    letterEl.textContent = localStorage.getItem('scrapbook_letter_v2') || defaultLetter;
+    letterEl.addEventListener('input', () => {
+      localStorage.setItem('scrapbook_letter_v2', letterEl.textContent);
+    });
+    document.getElementById('reset-letter').addEventListener('click', () => {
+      localStorage.removeItem('scrapbook_letter_v2');
+      letterEl.textContent = defaultLetter;
+    });
+
+    // Muro de deseos
+    const defaultWishes = [
+      'Que tengamoshh un año lleno de pelichidad y que chigamsoh kuntossss 💗🥺🤭',
+      'Por machh recuerdoshh y machh potitoshh a tu lado 💗🤭',
+      'Por ir al frutireexx 💗🥺'
+    ];
+
+    const wishesGrid = document.getElementById('wishes-grid');
+    const wishForm = document.getElementById('wish-form');
+    const wishInput = document.getElementById('wish-input');
+
+    function loadWishes() {
+      const saved = localStorage.getItem('scrapbook_wishes_v2');
+      return saved ? JSON.parse(saved) : [...defaultWishes];
+    }
+
+    function saveWishes(list) {
+      localStorage.setItem('scrapbook_wishes_v2', JSON.stringify(list));
+    }
+
+    function renderWishes() {
+      const list = loadWishes();
+      wishesGrid.innerHTML = '';
+      list.forEach((wish, idx) => {
+        const note = document.createElement('div');
+        note.className = 'wish-note';
+        const rot = ((idx % 2 === 0 ? -1 : 1) * (1 + (idx % 2))).toFixed(1);
+        note.style.setProperty('--wrot', rot + 'deg');
+        note.textContent = wish;
+
+        const del = document.createElement('button');
+        del.className = 'wish-delete';
+        del.textContent = '✕';
+        del.title = 'Eliminar deseo';
+        del.addEventListener('click', () => {
+          const updated = loadWishes();
+          updated.splice(idx, 1);
+          saveWishes(updated);
+          renderWishes();
+        });
+
+        note.appendChild(del);
+        wishesGrid.appendChild(note);
+      });
+    }
+
+    wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = wishInput.value.trim();
+      if (!text) return;
+      const list = loadWishes();
+      list.push(text);
+      saveWishes(list);
+      wishInput.value = '';
+      renderWishes();
+    });
+
+    renderWishes();
+  </script>
+</body>
+</html>
