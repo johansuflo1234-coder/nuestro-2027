@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi Princhecha 💗 | Nuestro 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red-main: #b71c2b;
+      --red-dark: #7d101b;
+      --red-soft: #d94a59;
+      --pink-pastel: #ffe5ea;
+      --cream: #fffaf5;
+      --paper: #fffdf9;
+      --ink: #3d1d22;
+      --shadow: 0 12px 30px rgba(125, 16, 27, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #f8dfe3;
+      background-image:
+        linear-gradient(90deg, rgba(183, 28, 43, 0.22) 50%, transparent 50%),
+        linear-gradient(rgba(183, 28, 43, 0.22) 50%, transparent 50%);
+      background-size: 46px 46px;
+      position: relative;
+    }
+
+    /* Corazones flotantes */
+    #hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 18px;
+      opacity: 0.7;
+      animation: floatUp linear forwards;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.7; }
+      100% {
+        transform: translateY(-110vh) scale(1.25) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Pantalla inicial: Sobre interactivo */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: #f4cfd6;
+      background-image:
+        linear-gradient(90deg, rgba(183, 28, 43, 0.25) 50%, transparent 50%),
+        linear-gradient(rgba(183, 28, 43, 0.25) 50%, transparent 50%);
+      background-size: 40px 40px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #envelope-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      background: var(--paper);
+      border: 3px dashed var(--red-soft);
+      border-radius: 26px;
+      padding: 36px 28px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(125, 16, 27, 0.25);
+      position: relative;
+    }
+
+    .envelope-icon {
+      font-size: 64px;
+      margin-bottom: 10px;
+      animation: pulse 1.8s infinite ease-in-out;
+      display: inline-block;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .envelope-card h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--red-main);
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .envelope-card p {
+      font-size: 1rem;
+      color: #6b333b;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .envelope-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      min-height: 54px;
+      position: relative;
+    }
+
+    .btn-yes {
+      background: var(--red-main);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(183, 28, 43, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.06);
+      background: var(--red-dark);
+    }
+
+    .btn-no {
+      background: #fff;
+      color: var(--red-main);
+      border: 2px solid var(--red-soft);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    #no-message {
+      margin-top: 14px;
+      min-height: 22px;
+      font-size: 0.92rem;
+      color: var(--red-main);
+      font-weight: 600;
+    }
+
+    /* Contenido principal */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lace-card {
+      background: var(--paper);
+      border-radius: 24px;
+      padding: 28px 24px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+      border: 2px solid #f4cfd6;
+      position: relative;
+    }
+
+    .lace-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px dotted rgba(183, 28, 43, 0.28);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 36px 22px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--pink-pastel);
+      color: var(--red-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid #f3b5c1;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      color: var(--red-main);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #6b333b;
+      line-height: 1.6;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-title {
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--red-main);
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .time-box {
+      background: var(--red-main);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(183, 28, 43, 0.25);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: clamp(1.4rem, 4vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .time-box small {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    #countdown-note {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: #7c3842;
+      font-weight: 600;
+    }
+
+    /* Títulos de sección */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--red-main);
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #7a424b;
+      margin-bottom: 22px;
+    }
+
+    /* Galería Polaroid */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 26px;
+      padding: 10px 6px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      transform: rotate(var(--rot, 0deg));
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 0 16px 32px rgba(125, 16, 27, 0.22);
+      z-index: 5;
+    }
+
+    .washi {
+      width: 82px;
+      height: 22px;
+      background: rgba(217, 74, 89, 0.35);
+      border-left: 2px dashed rgba(255, 255, 255, 0.7);
+      border-right: 2px dashed rgba(255, 255, 255, 0.7);
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      z-index: 3;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #fcecef;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--red-main);
+      font-size: 0.9rem;
+      gap: 6px;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      line-height: 1.2;
+      text-align: center;
+      color: var(--ink);
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+
+    /* Razones por las que te amo */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .reason-card {
+      background: #fff4f6;
+      border: 2px dashed #e69aa6;
+      border-radius: 16px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .reason-card h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      color: var(--red-main);
+      margin-bottom: 6px;
+      outline: none;
+    }
+
+    .reason-card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #53262d;
+      outline: none;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn-soft {
+      background: #ffe5ea;
+      color: var(--red-main);
+      border: 1.5px solid #e69aa6;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-soft:hover {
+      background: #ffd1da;
+    }
+
+    /* Carta abierta */
+    .letter-paper {
+      background: repeating-linear-gradient(
+        to bottom,
+        #fffdf9 0px,
+        #fffdf9 29px,
+        #f5d9de 30px
+      );
+      border: 2px solid #eab3bd;
+      border-radius: 16px;
+      padding: 26px 22px;
+      box-shadow: inset 0 0 18px rgba(183, 28, 43, 0.05);
+    }
+
+    .letter-salutation {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--red-main);
+      margin-bottom: 10px;
+    }
+
+    #letter-content {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      line-height: 1.45;
+      color: #3d1d22;
+      white-space: pre-wrap;
+      outline: none;
+      min-height: 160px;
+    }
+
+    /* Spotify */
+    .spotify-box {
+      text-align: center;
+      padding: 12px 10px;
+    }
+
+    .spotify-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #1db954;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px rgba(29, 185, 84, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .spotify-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Muro de deseos */
+    .wish-form {
+      display: flex;
+      gap: 10px;
+      max-width: 560px;
+      margin: 0 auto 20px;
+      flex-wrap: wrap;
+    }
+
+    .wish-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 2px solid #e69aa6;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .wish-form input:focus {
+      border-color: var(--red-main);
+    }
+
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .wish-note {
+      background: #fff3b0;
+      padding: 16px 26px 16px 16px;
+      border-radius: 6px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: #3d1d22;
+      position: relative;
+      transform: rotate(var(--wrot, -1deg));
+    }
+
+    .wish-note:nth-child(even) {
+      background: #ffd6e0;
+    }
+
+    .wish-delete {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: transparent;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: rgba(61, 29, 34, 0.5);
+    }
+
+    .wish-delete:hover {
+      color: var(--red-main);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--red-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <!-- Sobre interactivo de entrada -->
+  <div id="envelope-overlay">
+    <div class="envelope-card">
+      <div class="envelope-icon">💌</div>
+      <h1>¿Quieres empezar el año conmigo? 💗</h1>
+      <p>Tengo un pequeño scrapbook guardado solo para ti, mi princhecha.</p>
+      <div class="envelope-buttons">
+        <button class="btn-yes" id="btn-yes">Sí, obvio 💗</button>
+        <button class="btn-no" id="btn-no">No</button>
+      </div>
+      <div id="no-message"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="lace-card hero">
+      <span class="hero-badge">Edición especial • Nuestro 2027</span>
+      <h1>Para ti, mi bebé 💗</h1>
+      <p>Un rincón lleno de nuestros recuerdos favoritos, razones por las que te amo y deseos para seguir sumando momentos juntos este nuevo año.</p>
+    </section>
+
+    <!-- Cuenta regresiva -->
+    <section class="lace-card">
+      <h2 class="countdown-title">Cuenta regresiva para nuestro 2027 💗</h2>
+      <div class="countdown-grid">
+        <div class="time-box"><span id="days">00</span><small>Días</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Horas</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+      </div>
+      <div id="countdown-note">Hora de Ecuador (UTC-5)</div>
+    </section>
+
+    <!-- Galería Polaroid -->
+    <section class="lace-card">
+      <h2 class="section-title">Nuestros recuerdos 💗</h2>
+      <p class="section-subtitle">Cada foto guarda un pedacito de nosotros.</p>
+      <div class="polaroid-grid">
+        <article class="polaroid" style="--rot: -2deg;">
+          <div class="washi"></div>
+          <div class="polaroid-img-wrap">
+            <img src="./fotos/55181.jpg" alt="Nuestra primera historia en Instagram"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">
+              <strong>💗 ./fotos/55181.jpg</strong>
+              <span>Sube tu foto en la carpeta <b>fotos</b> de GitHub para verla aquí.</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Nuestra primera historia en Instagram 💗</div>
+        </article>
+
+        <article class="polaroid" style="--rot: 2deg;">
+          <div class="washi"></div>
+          <div class="polaroid-img-wrap">
+            <img src="./fotos/68548.png" alt="Mi momento favorito"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">
+              <strong>💗 ./fotos/68548.png</strong>
+              <span>Sube tu foto en la carpeta <b>fotos</b> de GitHub para verla aquí.</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Mi momento favorito 💗🤭</div>
+        </article>
+
+        <article class="polaroid" style="--rot: -1.8deg;">
+          <div class="washi"></div>
+          <div class="polaroid-img-wrap">
+            <img src="./fotos/68545.jpg" alt="Recuerdashh lo peyo que sabía esho"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">
+              <strong>💗 ./fotos/68545.jpg</strong>
+              <span>Sube tu foto en la carpeta <b>fotos</b> de GitHub para verla aquí.</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Recuerdashh lo peyo que sabía esho jksusj 🤭💗</div>
+        </article>
+
+        <article class="polaroid" style="--rot: 1.5deg;">
+          <div class="washi"></div>
+          <div class="polaroid-img-wrap">
+            <img src="./fotos/68546.jpg" alt="Un momento makico"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">
+              <strong>💗 ./fotos/68546.jpg</strong>
+              <span>Sube tu foto en la carpeta <b>fotos</b> de GitHub para verla aquí.</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Un momento makico 💗🤭</div>
+        </article>
+
+        <article class="polaroid" style="--rot: 1.9deg;">
+          <div class="washi"></div>
+          <div class="polaroid-img-wrap">
+            <img src="./fotos/68544.png" alt="Gachas pudd acompañarme en este momento importante en mi vida"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">
+              <strong>💗 ./fotos/68544.png</strong>
+              <span>Sube tu foto en la carpeta <b>fotos</b> de GitHub para verla aquí.</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Gachas pudd acompañarme en este momento importante en mi vida 🤭💗</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Razones por las que te amo -->
+    <section class="lace-card">
+      <h2 class="section-title">Razones por las que te amo</h2>
+      <p class="section-subtitle">Puedes editarlas directamente tocando el texto y se guardan solas.</p>
+      <div class="reasons-grid" id="reasons-grid"></div>
+      <div class="controls-row">
+        <button class="btn-soft" id="reset-reasons">Restaurar razones</button>
+      </div>
+    </section>
+
+    <!-- Carta abierta -->
+    <section class="lace-card">
+      <h2 class="section-title">Carta abierta 💌</h2>
+      <p class="section-subtitle">Escrita con todo mi amor para ti.</p>
+      <div class="letter-paper">
+        <div class="letter-salutation">Para mí princhecha,</div>
+        <div id="letter-content" contenteditable="true" spellcheck="false"></div>
+      </div>
+      <div class="controls-row">
+        <button class="btn-soft" id="reset-letter">Restaurar carta</button>
+      </div>
+    </section>
+
+    <!-- Playlist de Spotify -->
+    <section class="lace-card spotify-box">
+      <h2 class="section-title">Nuestra playlist 🎶</h2>
+      <p class="section-subtitle">Canciones que me recuerdan a ti cada vez que suenan.</p>
+      <a class="spotify-btn" href="https://open.spotify.com/playlist/0QXlUWHfnTD7093sr6dsXw" target="_blank" rel="noopener noreferrer">
+        <span>Escuchar en Spotify</span>
+        <span>💗</span>
+      </a>
+    </section>
+
+    <!-- Muro de deseos -->
+    <section class="lace-card">
+      <h2 class="section-title">Muro de deseos para el 2027 ✨</h2>
+      <p class="section-subtitle">Escribe un deseo y pégalo en nuestro muro.</p>
+      <form class="wish-form" id="wish-form">
+        <input type="text" id="wish-input" placeholder="Escribe un deseo para nosotros..." required />
+        <button type="submit" class="btn-yes">Pegar deseo 💗</button>
+      </form>
+      <div class="wishes-grid" id="wishes-grid"></div>
+    </section>
+
+    <footer>Hecho con mucho amor para mi princhecha Belén 💗</footer>
+  </main>
+
+  <script>
+    // Corazones fl
